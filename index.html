@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Coronel</title>
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #141414;
+            --gray: #1f1f1f;
+            --yellow: #d4a017;
+            --gold: #f0c14b;
+            --white: #f5f5f5;
+            --light-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            border-bottom: 2px solid var(--yellow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--yellow);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 450px;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            padding: 2rem;
+        }
+
+        .hero-overlay h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-overlay h1 span {
+            color: var(--yellow);
+        }
+
+        .hero-overlay p {
+            font-size: 1.2rem;
+            color: var(--light-gray);
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--black);
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--yellow);
+            margin: 0.6rem auto 0;
+        }
+
+        /* Gallery / Ambiente */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #333;
+            background: var(--dark);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .caption {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--yellow);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Preços */
+        .prices {
+            background: var(--dark);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-item:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .price-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .price-value {
+            color: var(--yellow);
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Produtos e Bebidas */
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--dark);
+            border: 1px solid #333;
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--yellow);
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.6rem;
+        }
+
+        .product-list {
+            list-style: none;
+        }
+
+        .product-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 0.98rem;
+        }
+
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-list .price {
+            color: var(--yellow);
+            font-weight: 700;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        /* Equipe */
+        .team-photo {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border: 1px solid #333;
+            display: block;
+        }
+
+        /* Contato */
+        .contact-info {
+            text-align: center;
+            background: var(--dark);
+            padding: 2.5rem;
+            border: 1px solid #333;
+        }
+
+        .contact-info h3 {
+            color: var(--yellow);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .phones {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .phones a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin: 0.4rem 0;
+            transition: color 0.3s;
+        }
+
+        .phones a:hover {
+            color: var(--yellow);
+        }
+
+        .whatsapp-note {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 2px solid var(--yellow);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+
+        footer span {
+            color: var(--yellow);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            header {
+                padding: 1rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            nav {
+                gap: 1rem;
+            }
+            section {
+                padding: 3rem 1.2rem;
+            }
+            .price-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Barbearia <span>Coronel</span></div>
+            <nav>
+                <a href="#ambiente">Ambiente</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <img src="fachada2.jpg" alt="Fachada da Barbearia Coronel">
+        <div class="hero-overlay">
+            <h1>Barbearia <span>Coronel</span></h1>
+            <p>Estilo masculino, cortes precisos e atendimento de qualidade.</p>
+            <a href="#contato" class="btn">Agende seu horário</a>
+        </div>
+    </div>
+
+    <!-- Ambiente -->
+    <section id="ambiente">
+        <div class="section-title">
+            <h2>Nosso Espaço</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="fachada1.jpg" alt="Entrada da Barbearia Coronel">
+                <div class="caption">Fachada</div>
+            </div>
+            <div class="gallery-item">
+                <img src="interior.jpg" alt="Interior da Barbearia">
+                <div class="caption">Ambiente Interno</div>
+            </div>
+            <div class="gallery-item">
+                <img src="equipe.jpg" alt="Equipe Barbearia Coronel">
+                <div class="caption">Nossa Equipe</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos">
+        <div class="section-title">
+            <h2>Serviços e Preços</h2>
+        </div>
+        <div class="prices">
+            <div class="price-item">
+                <span class="price-name">Corte</span>
+                <span class="price-value">R$ 30,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Barba</span>
+                <span class="price-value">R$ 30,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Sobrancelha</span>
+                <span class="price-value">R$ 10,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Corte + Barba</span>
+                <span class="price-value">R$ 50,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Pezinho</span>
+                <span class="price-value">R$ 10,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Luzes</span>
+                <span class="price-value">R$ 50,00</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Nevou</span>
+                <span class="price-value">R$ 70,00</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos e Bebidas -->
+    <section id="produtos">
+        <div class="section-title">
+            <h2>Produtos e Bebidas</h2>
+        </div>
+        <div class="two-cols">
+            <div class="card">
+                <h3>Produtos Capilares</h3>
+                <ul class="product-list">
+                    <li>
+                        <span>Cera Modeladora POLLO 120g</span>
+                        <span class="price">R$ 20,00</span>
+                    </li>
+                    <li>
+                        <span>Cera Modeladora BLACK 120g</span>
+                        <span class="price">R$ 20,00</span>
+                    </li>
+                    <li>
+                        <span>Pomada Efeito Teia VIKING 120g</span>
+                        <span class="price">R$ 35,00</span>
+                    </li>
+                    <li>
+                        <span>Matizador 70g</span>
+                        <span class="price">R$ 5,00</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Disponível na Barbearia</h3>
+                <ul class="product-list">
+                    <li>
+                        <span>Cerveja BRAHMA lata 350ml</span>
+                        <span class="price">R$ 6,00</span>
+                    </li>
+                    <li>
+                        <span>Cerveja AMSTEL lata 350ml</span>
+                        <span class="price">R$ 6,00</span>
+                    </li>
+                    <li>
+                        <span>Água mineral</span>
+                        <span class="price">R$ 3,00</span>
+                    </li>
+                    <li>
+                        <span>Energético BALLY</span>
+                        <span class="price">R$ 10,00</span>
+                    </li>
+                    <li>
+                        <span>Caçulinha</span>
+                        <span class="price">R$ 3,50</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <img src="bebidas.jpg" alt="Bebidas disponíveis" style="width:100%; max-height:400px; object-fit:cover; border:1px solid #333;">
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="section-title">
+            <h2>Agende seu horário</h2>
+        </div>
+        <div class="contact-info">
+            <h3>Fale com os Barbeiros</h3>
+            <div class="phones">
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="display:block; color: var(--yellow); margin-bottom: 0.3rem;">Gustavo</strong>
+                    <a href="https://wa.me/5542999215953">(42) 99921-5953</a>
+                    <a href="https://instagram.com/Gust4.itz" target="_blank" style="font-size: 0.95rem; color: var(--light-gray);">Instagram: @Gust4.itz</a>
+                </div>
+                <div>
+                    <strong style="display:block; color: var(--yellow); margin-bottom: 0.3rem;">João Lucas</strong>
+                    <a href="https://wa.me/5542998289495">(42) 99828-9495</a>
+                    <a href="https://instagram.com/joaolucas_gon" target="_blank" style="font-size: 0.95rem; color: var(--light-gray);">Instagram: @joaolucas_gon</a>
+                </div>
+            </div>
+            <p class="whatsapp-note">Clique no número para chamar no WhatsApp</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Barbearia <span>Coronel</span> &copy; 2026 — Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>
